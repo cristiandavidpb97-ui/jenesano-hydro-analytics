@@ -1,0 +1,55 @@
+{
+  "energy": {
+    "power_at_design_flow_kw": 47.63729827155599,
+    "annual_energy_mwh": 378.24280330274365,
+    "resource_energy_mwh": 6443.259411419927,
+    "plant_factor_on_nominal": 0.8635680440701909,
+    "plant_factor_on_terminals": 0.906399056415237,
+    "daily_energy_median_kwh": 1143.2951585173437,
+    "daily_energy_mean_kwh": 1035.5723567494692,
+    "share_full": 0.8661486844428748,
+    "share_partial": 0.0761080699276002,
+    "share_stopped": 0.057743245629524986,
+    "energy_share_partial": 0.04375238386237229,
+    "startups_per_year": 19.865265760197776,
+    "stop_river_flow_m3s": 0.3815,
+    "full_load_river_flow_m3s": 0.798,
+    "n_days": 5663,
+    "source": "fdc_resampled"
+  },
+  "finance_with_incentives": {
+    "capex": 1263985709.261,
+    "usd_per_kw": 7990.401985365514,
+    "wacc": 0.15068,
+    "npv": 183743755.2606238,
+    "irr": 0.18330440477297993,
+    "benefit_cost": 1.2013354280448716,
+    "payback_simple": 6.222607886567686,
+    "payback_discounted": 13.019837338256151,
+    "lcoe_real_cop_kwh": 603.2910069712563,
+    "price_cop_kwh": 748.91,
+    "viable": true
+  },
+  "finance_without_incentives": {
+    "capex": 1432095808.5927129,
+    "usd_per_kw": 9053.125449419127,
+    "wacc": 0.15068,
+    "npv": -107571120.44583523,
+    "irr": 0.13449146871501272,
+    "benefit_cost": 1.1020569939786982,
+    "payback_simple": 9.984154763555887,
+    "payback_discounted": null,
+    "lcoe_real_cop_kwh": 656.7753799833043,
+    "price_cop_kwh": 748.91,
+    "viable": false
+  },
+  "montecarlo": {
+    "n": 10000,
+    "npv_mean": 58944622.95922169,
+    "npv_median": 59972681.54303795,
+    "npv_p5": -354063309.2959805,
+    "npv_p95": 465864470.65183,
+    "prob_npv_positive": 0.5952,
+    "irr_mean": 0.16225226679434462
+  }
+}

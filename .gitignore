@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+data/processed/daily_simulation.csv
+data/processed/montecarlo_with_incentives.csv
+data/raw/descargaDhimediario.csv
+.streamlit/secrets.toml

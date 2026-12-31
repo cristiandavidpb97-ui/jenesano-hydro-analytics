@@ -1,0 +1,101 @@
+# Parámetros del proyecto Jenesano Hydro Analytics
+# Fuente: monografía "Viabilidad técnica y económica de una microcentral
+# hidroeléctrica en Jenesano (Boyacá)" y modelo financiero (Excel, nov-2026).
+# Todas las cifras monetarias en COP de 2026 salvo indicación.
+
+site:
+  station_name: "Puente Adriana"
+  station_code: "IDEAM"
+  river: "Río Jenesano"
+  municipality: "Jenesano, Boyacá"
+  period: "2005-2024"
+  gross_head_m: 15.0          # altura bruta H_b
+  penstock_length_m: 240      # tubería de presión
+  penstock_od_mm: 630         # PEAD PE100 RDE 26
+  penstock_id_mm: 581.8
+  canal_length_m: 30
+
+hydrology:
+  capping_method: "iqr"       # Q3 + 1.5*IQR sobre la serie diaria
+  capping_value_m3s: 20.962   # límite superior aplicado a la serie diaria
+  ecological_flow_quantile: 95   # caudal ecológico = Q95
+  ecological_flow_m3s: 0.308
+
+plant:
+  nominal_power_kw: 50.0      # límite de microcentral UPME/OLADE
+  target_power_kw: 47.5       # objetivo en bornes con margen del 5 %
+  design_flow_m3s: 0.49       # Q_d fijado por el límite de 50 kW
+  min_technical_fraction: 0.15   # mínimo técnico de la turbina (0.15*Q_d)
+  fixed_losses_m: 0.23        # bocatoma + desarenador + canal + rejilla
+  penstock_losses_at_qd_m: 1.06  # fricción (0.86) + locales (0.20) con Q_d
+  transmission_efficiency: 0.97  # correa dentada
+  water_density: 1000.0
+  gravity: 9.81
+  resource_efficiency: 0.80   # rendimiento global para la energía del río
+  # Curva de rendimiento de la turbina Michell-Banki de dos celdas (Tabla 15)
+  turbine_curve:
+    q_fraction: [0.15, 0.20, 0.33, 0.50, 0.67, 0.80, 1.00]
+    efficiency: [0.62, 0.68, 0.78, 0.81, 0.82, 0.81, 0.81]
+  # Rendimiento del generador síncrono según fracción de carga (Tabla 16)
+  generator_curve:
+    load_fraction: [0.10, 0.25, 0.50, 0.75, 1.00]
+    efficiency: [0.83, 0.88, 0.91, 0.92, 0.92]
+
+demand:
+  # Consumo residencial mensual 2025, cabecera de Jenesano (SUI), MWh
+  residential_mwh_2025: [129.8, 104.9, 101.0, 108.9, 108.4, 111.5, 105.6, 104.7, 109.3, 106.4, 112.8, 107.7]
+
+finance:
+  horizon_years: 20
+  annual_energy_mwh: 377.77     # E_bruta de la monografía (objetivo 2)
+  availability: 0.95
+  degradation: 0.0
+  scenario: 1                   # 1 = autogeneración colectiva; 2 = venta a la red
+  price_self_generation_cop_kwh: 748.91   # CU − Cv EBSA NT1
+  price_grid_cop_kwh: 326.58              # contratos mercado regulado
+  inflation: 0.05
+  vat_rate: 0.19
+  vat_fraction: 0.70            # parte de la inversión gravada con IVA
+  imported_fraction: 0.0
+  tariff_rate: 0.05
+  contingency: 0.10
+  maintenance_fraction: 0.015   # sobre inversión base, anual
+  insurance_fraction: 0.005
+  operation_cop_year: 36000000
+  admin_cop_year: 8000000
+  water_fee_cop_year: 1000000
+  overhaul_fraction: 0.10       # sobre equipos con imprevistos
+  overhaul_year: 10
+  depreciation_life_years: 20   # línea recta sin incentivos
+  accelerated_rate: 0.333333333333333   # Ley 1715 art. 14
+  income_tax: 0.35
+  special_deduction_fraction: 0.50       # Ley 1715 art. 11
+  special_deduction_years: 15
+  special_deduction_cap: 0.50
+  debt_fraction: 0.40
+  loan_rate: 0.16
+  loan_term_years: 10
+  tes_rate: 0.1318              # TES 10 años, 16-oct-2026
+  risk_premium: 0.05
+  trm_cop_usd: 3163.76          # 21-oct-2026
+  capex_chapters_cop:
+    "1. Captación: azud, bocatoma, rejillas y orificio de caudal ecológico": 180000000
+    "2. Desarenador y cámara de carga": 90000000
+    "3. Canal de conducción (30 m)": 20000000
+    "4a. Tubería PEAD DE 630 mm RDE 26 instalada (240 m) y zanja": 279077917.51
+    "4b. Válvula mariposa DN 600, ventosas y anclajes": 40000000
+    "5. Casa de máquinas, canal de descarga y accesos": 100000000
+    "6. Equipos: turbina, generador, ELC, tableros, transformador y conexión a 13,2 kV": 380000000
+    "7. Estudios, trámites (Corpochivor, EBSA, UPME) e interventoría": 60000000
+  equipment_chapter: "6. Equipos: turbina, generador, ELC, tableros, transformador y conexión a 13,2 kV"
+
+montecarlo:
+  n_runs: 10000
+  seed: 42
+  # Distribuciones (triangulares relativas al caso base salvo indicación)
+  energy_rel: {low: 0.69, mode: 1.00, high: 1.10}       # año seco −31 %; el techo físico es 47,6 kW × 8.760 h = +10 %
+  price_rel: {low: 0.80, mode: 1.00, high: 1.20}
+  capex_rel: {low: 0.80, mode: 1.00, high: 1.20}
+  opex_rel: {low: 0.80, mode: 1.00, high: 1.20}
+  inflation: {low: 0.03, mode: 0.05, high: 0.07}
+  wacc_shift: {low: -0.02, mode: 0.00, high: 0.02}
